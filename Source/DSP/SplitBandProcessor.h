@@ -30,7 +30,7 @@ public:
     /** Linkwitz-Riley 4 split at the low frequency. */
     inline void splitLR4 (int ch, float x, float& low, float& high) noexcept
     {
-        auto& s = xover[(size_t) ch];
+        auto& s = xover[(std::size_t) ch];
         low  = s.lp2.lowpass  (crossCoeffs, s.lp1.lowpass  (crossCoeffs, x));
         high = s.hp2.highpass (crossCoeffs, s.hp1.highpass (crossCoeffs, x));
     }
@@ -42,14 +42,14 @@ public:
     inline float bellBand (int ch, float x) noexcept
     {
         float lp, bp, hp;
-        bell[(size_t) ch].tick (bellCoeffs, x, lp, bp, hp);
+        bell[(std::size_t) ch].tick (bellCoeffs, x, lp, bp, hp);
         return bellCoeffs.k * bp;
     }
 
     /** Detector (side-chain) filter. */
     inline float detector (int ch, float x) noexcept
     {
-        auto& s = det[(size_t) ch];
+        auto& s = det[(std::size_t) ch];
         const auto hp = s.hp2.highpass (crossCoeffs, s.hp1.highpass (crossCoeffs, x));
         return s.lp.lowpass (highCoeffs, hp);
     }
