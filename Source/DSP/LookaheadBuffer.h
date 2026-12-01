@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cstddef>
 #include <vector>
 
 /**
@@ -21,7 +22,7 @@ public:
         channel per sample, then call advance(). */
     inline float process (int channel, float input) noexcept
     {
-        auto* data = buffers[(size_t) channel].data();
+        auto* data = buffers[(std::size_t) channel].data();
         data[writePos] = input;
         auto readPos = writePos - delay;
         if (readPos < 0) readPos += size;

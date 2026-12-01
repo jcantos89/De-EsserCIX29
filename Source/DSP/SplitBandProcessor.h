@@ -2,6 +2,7 @@
 
 #include "SvfFilter.h"
 #include <array>
+#include <cstddef>
 
 /**
     Band-splitting helpers used by the de-esser.

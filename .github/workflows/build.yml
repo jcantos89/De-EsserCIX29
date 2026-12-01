@@ -32,7 +32,7 @@ jobs:
           path: build-windows/DeEsserCIX29_artefacts/Release/VST3/De-EsserCIX29.vst3
 
   macos:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - name: Install Ninja

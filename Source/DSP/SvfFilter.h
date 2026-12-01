@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cmath>
+#include <cstddef>
 
 /**
     Topology-preserving-transform state-variable filter (Zavalishin / Simper).
